@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos - Casa Diu</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <!-- NAVEGAÇÃO -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <img src="../img/logo.png" alt="Casa Diu Logo" class="logo">
+                <span class="brand-text">Casa Diu</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Início</a></li>
+                <li><a href="noticias.html">Notícias</a></li>
+                <li><a href="sobre.html">Sobre Casa Diu</a></li>
+                <li><a href="galeria.html">Galeria</a></li>
+                <li><a href="eventos.html" class="active">Eventos</a></li>
+                <li><a href="seja-socio.html">Quero Ser Sócio</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Nossos Eventos</h1>
+            <p>Confira nossa agenda de atividades culturais e sociais</p>
+        </div>
+    </section>
+
+    <!-- LISTA DE EVENTOS -->
+    <section class="events-section">
+        <div class="container">
+            <h2>Programação</h2>
+            <div class="events-list" id="eventsList">
+                <!-- Carregado dinamicamente via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTROS (Opcional para expansão futura) -->
+    <section class="filter-section">
+        <div class="container">
+            <h3>Filtrar por Período</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="upcoming">Próximos</button>
+                <button class="filter-btn" data-filter="past">Passados</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAMADA PARA INSCRIÇÃO -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Quer Receber Notificações de Eventos?</h2>
+            <p>Inscreva-se na nossa mailing list para receber informações sobre os próximos eventos</p>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="Seu e-mail" required>
+                <button type="submit" class="btn btn-primary">Inscrever</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Casa Diu</h4>
+                    <p>Associação Cultural e Recreativa</p>
+                    <p>Preservando a cultura e tradição</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="eventos.html">Eventos</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">ig</a>
+                        <a href="#" class="social-icon">yt</a>
+                    </div>
+                </div>
+            </div> - Associação de Goa, Damão e Diu</p>
+                <p>NIF: 508 887 348</p>
+                <p>Todos os direitos reservados.>
+                <p>&copy; 2026 - Casa Diu. Todos os direitos reservados.</p>
+                <p>Desenvolvido com ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Carregar todos os eventos (não apenas os 4 primeiros)
+        async function loadAllEvents() {
+            try {
+                const response = await fetch('../assets/dados.json');
+                const data = await response.json();
+                displayAllEvents(data.events);
+            } catch (error) {
+                console.log('Erro ao carregar eventos');
+            }
+        }
+
+        function displayAllEvents(eventsArray) {
+            const eventsList = document.getElementById('eventsList');
+            eventsList.innerHTML = '';
+            
+            eventsArray.forEach(event => {
+                const eventItem = document.createElement('div');
+                eventItem.className = 'event-item';
+                eventItem.innerHTML = `
+                    <div class="event-date">${formatDate(event.date)}</div>
+                    <h3>${event.title}</h3>
+                    <p>${event.description}</p>
+                    <div class="event-location">📍 ${event.location}</div>
+                `;
+                eventsList.appendChild(eventItem);
+            });
+        }
+
+        function formatDate(dateString) {
+            const options = { 
+                day: 'numeric', 
+                month: 'long', 
+                year: 'numeric' 
+            };
+            const date = new Date(dateString);
+            return date.toLocaleDateString('pt-PT', options).toUpperCase();
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', loadAllEvents);
+
+        // Newsletter form
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Obrigado por se inscrever! Você receberá nossas atualizações em breve.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

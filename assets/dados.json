@@ -1,0 +1,81 @@
+{
+  "news": [
+    {
+      "id": 1,
+      "date": "2026-05-25",
+      "title": "Bem-vindo à Casa Diu",
+      "description": "A Casa Diu é uma associação cultural e recreativa dedicada à preservação e promoção das tradições e cultura de Diu. Seja bem-vindo à nossa comunidade!",
+      "content": ""
+    },
+    {
+      "id": 2,
+      "date": "2026-05-20",
+      "title": "Evento de Inauguração",
+      "description": "Convidamos todos a participarem do lançamento oficial do nosso novo website e das atividades culturais.",
+      "content": ""
+    },
+    {
+      "id": 3,
+      "date": "2026-05-15",
+      "title": "Apoie Nossa Associação",
+      "description": "Torne-se membro da Casa Diu e faça parte da nossa comunidade vibrante. Todos são bem-vindos!",
+      "content": ""
+    },
+    {
+      "id": 4,
+      "date": "2026-05-10",
+      "title": "Nossa História",
+      "description": "Conheça a história e os objetivos da Casa Diu, uma instituição comprometida com a preservação cultural.",
+      "content": ""
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "date": "2026-06-15",
+      "title": "Festa Cultural",
+      "description": "Celebre conosco as tradições e a gastronomia de Diu com comidas típicas, música e dança.",
+      "location": "Casa Diu"
+    },
+    {
+      "id": 2,
+      "date": "2026-06-20",
+      "title": "Conferência sobre História",
+      "description": "Palestra especial sobre a história e patrimônio cultural de Diu com especialistas convidados.",
+      "location": "Casa Diu - Auditório"
+    },
+    {
+      "id": 3,
+      "date": "2026-07-05",
+      "title": "Workshop de Culinária",
+      "description": "Aprenda a preparar pratos tradicionais de Diu com nossos cozinheiros experientes.",
+      "location": "Casa Diu - Cozinha"
+    },
+    {
+      "id": 4,
+      "date": "2026-07-12",
+      "title": "Noite de Cinema",
+      "description": "Exibição de filme documentário sobre Diu seguida de debate e confraternização.",
+      "location": "Casa Diu - Sala de Cinema"
+    },
+    {
+      "id": 5,
+      "date": "2026-07-25",
+      "title": "Encontro Social",
+      "description": "Encontro informal para membros e amigos da Casa Diu compartilharem histórias e experiências.",
+      "location": "Casa Diu"
+    }
+  ],
+  "info": {
+    "name": "Casa Diu",
+    "description": "Associação Cultural e Recreativa",
+    "email": "geral@casadiu.pt",
+    "phone": "+351 21 0000 000",
+    "address": "Endereço será atualizado",
+    "city": "Portugal",
+    "hours": {
+      "weekdays": "10:00 - 19:00",
+      "weekend": "Fechado"
+    }
+  }
+}

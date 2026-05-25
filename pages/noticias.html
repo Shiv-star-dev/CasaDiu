@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notícias - Casa Diu</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <!-- NAVEGAÇÃO -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <img src="../img/logo.png" alt="Casa Diu Logo" class="logo">
+                <span class="brand-text">Casa Diu</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Início</a></li>
+                <li><a href="noticias.html" class="active">Notícias</a></li>
+                <li><a href="sobre.html">Sobre Casa Diu</a></li>
+                <li><a href="galeria.html">Galeria</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="seja-socio.html">Quero Ser Sócio</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Notícias</h1>
+            <p>Acompanhe as principais notícias da Casa Diu</p>
+        </div>
+    </section>
+
+    <!-- LISTA DE NOTÍCIAS -->
+    <section class="news-section">
+        <div class="container">
+            <h2>Últimas Notícias</h2>
+            <div class="news-grid-extended" id="newsList">
+                <!-- Carregado dinamicamente via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Casa Diu</h4>
+                    <p>Casa Diu - Associação de Goa, Damão e Diu</p>
+                    <p>Preservando a cultura e tradição</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="sobre.html">Sobre Casa Diu</a></li>
+                        <li><a href="eventos.html">Eventos</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">ig</a>
+                        <a href="#" class="social-icon">yt</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 - Casa Diu - Associação de Goa, Damão e Diu</p>
+                <p>NIF: 508 887 348</p>
+                <p>Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        async function loadAllNews() {
+            try {
+                const response = await fetch('../assets/dados.json');
+                const data = await response.json();
+                displayAllNews(data.news);
+            } catch (error) {
+                console.log('Erro ao carregar notícias');
+            }
+        }
+
+        function displayAllNews(newsArray) {
+            const newsList = document.getElementById('newsList');
+            newsList.innerHTML = '';
+            
+            newsArray.forEach(news => {
+                const newsCard = document.createElement('div');
+                newsCard.className = 'news-card-extended';
+                newsCard.innerHTML = `
+                    <div class="news-card-date">${formatDate(news.date)}</div>
+                    <div class="news-card-content">
+                        <h3>${news.title}</h3>
+                        <p>${news.description}</p>
+                        <a href="#">Ler mais →</a>
+                    </div>
+                `;
+                newsList.appendChild(newsCard);
+            });
+        }
+
+        function formatDate(dateString) {
+            const options = { 
+                day: 'numeric', 
+                month: 'long', 
+                year: 'numeric' 
+            };
+            const date = new Date(dateString);
+            return date.toLocaleDateString('pt-PT', options).toUpperCase();
+        }
+
+        document.addEventListener('DOMContentLoaded', loadAllNews);
+    </script>
+</body>
+</html>

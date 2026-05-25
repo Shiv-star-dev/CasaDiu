@@ -1,0 +1,371 @@
+/* ========================================
+   CASA DIU - RESPONSIVIDADE MOBILE-FIRST
+   ======================================== */
+
+/* BASE MOBILE (até 480px) */
+@media (max-width: 480px) {
+    :root {
+        --transition: all 0.25s ease;
+    }
+
+    /* NAVEGAÇÃO MOBILE */
+    .navbar {
+        padding: 0;
+    }
+
+    .navbar .container {
+        padding: 12px 15px;
+        gap: 15px;
+    }
+
+    .navbar-brand {
+        gap: 8px;
+        font-size: 20px;
+    }
+
+    .logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .nav-menu {
+        display: none;
+        position: fixed;
+        top: 60px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background-color: white;
+        padding: 15px 0;
+        gap: 0;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        z-index: 99;
+        border-top: 2px solid var(--primary-color);
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu li {
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .nav-menu a {
+        display: block;
+        padding: 14px 20px;
+        border-bottom: none !important;
+        font-size: 15px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+    }
+
+    /* HERO MOBILE */
+    .hero {
+        padding: 50px 20px;
+        min-height: 400px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+        margin-bottom: 12px;
+    }
+
+    .hero-content p {
+        font-size: 18px;
+        margin-bottom: 25px;
+    }
+
+    /* BOTÕES MOBILE */
+    .btn {
+        padding: 12px 28px;
+        font-size: 14px;
+        border-radius: 6px;
+        width: auto;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    /* SEÇÕES MOBILE */
+    .news-section,
+    .events-section,
+    .info-section {
+        padding: 40px 20px;
+    }
+
+    .news-section h2,
+    .events-section h2,
+    .info-section h2 {
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+
+    /* GRID MOBILE */
+    .news-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+    }
+
+    .info-card {
+        padding: 20px;
+    }
+
+    .info-card h3 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    /* CARDS MOBILE */
+    .news-card {
+        border-radius: 6px;
+    }
+
+    .news-card-content {
+        padding: 15px;
+    }
+
+    .news-card-content h3 {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .news-card-content p {
+        font-size: 14px;
+    }
+
+    /* EVENTOS MOBILE */
+    .event-item {
+        padding: 15px;
+        border-radius: 6px;
+    }
+
+    .event-item h3 {
+        font-size: 18px;
+    }
+
+    .event-item p {
+        font-size: 14px;
+    }
+
+    /* FOOTER MOBILE */
+    .footer {
+        padding: 30px 20px 15px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr !important;
+        gap: 25px;
+    }
+
+    .footer-section h4 {
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+
+    .footer-section {
+        text-align: center;
+    }
+
+    .footer-section ul {
+        text-align: center;
+    }
+
+    .footer-bottom {
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .social-icon {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* TABLETS (481px até 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background-color: white;
+        padding: 15px;
+        gap: 0;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu li {
+        border-bottom: 1px solid #eee;
+    }
+
+    .nav-menu a {
+        display: block;
+        padding: 12px 0;
+        border-bottom: none;
+        font-size: 15px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar .container {
+        flex-wrap: wrap;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-content p {
+        font-size: 20px;
+    }
+
+    .hero {
+        padding: 70px 20px;
+    }
+
+    .news-section h2,
+    .events-section h2 {
+        font-size: 32px;
+        margin-bottom: 40px;
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .btn {
+        padding: 12px 26px;
+        font-size: 14px;
+    }
+
+    .news-section,
+    .events-section {
+        padding: 50px 20px;
+    }
+}
+
+/* DESKTOP (769px+) */
+@media (min-width: 769px) {
+    .menu-toggle {
+        display: none !important;
+    }
+
+    .nav-menu {
+        display: flex !important;
+    }
+}
+
+/* ========== RESPONSIVIDADE - FORMULÁRIOS ========== */
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .membership-plans {
+        grid-template-columns: 1fr;
+    }
+
+    .plan.featured {
+        transform: scale(1);
+    }
+
+    .membership-form,
+    .contact-form {
+        padding: 25px;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-form input {
+        min-width: 100%;
+    }
+
+    .steps-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .steps-container {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-buttons {
+        gap: 5px;
+    }
+
+    .filter-btn {
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+
+    .membership-form,
+    .contact-form {
+        padding: 15px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+    }
+
+    .gallery-item {
+        min-height: 150px;
+    }
+
+    .gallery-item img {
+        height: 150px;
+    }
+
+    .gallery-info {
+        padding: 20px;
+    }
+
+    .news-grid-extended {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Casa Diu - Associação Cultural e Recreativa dedicada à preservação da cultura.">
+    <meta name="theme-color" content="#d4423c">
+    <title>Casa Diu - Associação Cultural e Recreativa</title>
+    <!-- Google Fonts - Tipografia Moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- NAVEGAÇÃO -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <img src="img/logo.png" alt="Casa Diu Logo" class="logo">
+                <span class="brand-text">Casa Diu</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="active">Início</a></li>
+                <li><a href="pages/noticias.html">Notícias</a></li>
+                <li><a href="pages/sobre.html">Sobre Casa Diu</a></li>
+                <li><a href="pages/galeria.html">Galeria</a></li>
+                <li><a href="pages/eventos.html">Eventos</a></li>
+                <li><a href="pages/seja-socio.html">Quero Ser Sócio</a></li>
+                <li><a href="pages/contato.html">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Bem-vindo à Casa Diu</h1>
+            <p>Associação Cultural e Recreativa</p>
+            <a href="pages/seja-socio.html" class="btn btn-primary">Seja um Sócio</a>
+        </div>
+    </section>
+
+    <!-- ÚLTIMAS NOTÍCIAS -->
+    <section class="news-section">
+        <div class="container">
+            <h2>Últimas Notícias</h2>
+            <div class="news-grid" id="newsList">
+                <!-- Carregado dinamicamente via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PRÓXIMOS EVENTOS -->
+    <section class="events-section">
+        <div class="container">
+            <h2>Próximos Eventos</h2>
+            <div class="events-list" id="eventsList">
+                <!-- Carregado dinamicamente via JavaScript -->
+            </div>
+            <div class="text-center">
+                <a href="pages/eventos.html" class="btn btn-secondary">Ver Todos os Eventos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFORMAÇÕES -->
+    <section class="info-section">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Horário de Funcionamento</h3>
+                    <div class="info-content">
+                        <p><strong>Dias Úteis:</strong> 10:00 - 19:00</p>
+                        <p><strong>Sábados, Domingos e Feriados:</strong> Fechado</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <h3>Localização</h3>
+                    <div class="info-content">
+                        <p>Endereço será preenchido em breve</p>
+                        <p>Cidade - Portugal</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <h3>Entre em Contato</h3>
+                    <div class="info-content">
+                        <p><a href="tel:+351210000000">+351 21 0000 000</a></p>
+                        <p><a href="mailto:geral@casadiu.pt">geral@casadiu.pt</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Casa Diu</h4>
+                    <p>Associação Cultural e Recreativa</p>
+                    <p>Preservando a cultura e tradição</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="pages/sobre.html">Sobre</a></li>
+                        <li><a href="pages/eventos.html">Eventos</a></li>
+                        <li><a href="pages/contato.html">Contato</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">ig</a>
+                        <a href="#" class="social-icon">yt</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 - Casa Diu - Associação de Casa Diu</p>
+                <p>NIF: 508 887 348</p>
+                <p>Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
